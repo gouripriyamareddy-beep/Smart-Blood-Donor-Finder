@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blood Donor Finder - connect people who need blood with willing donors.">
+  <title>Blood Donor Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="BloodLink home"><span class="brand-mark">+</span><span>Blood<span class="brand-accent">Link</span></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#find">Find donors</a><a href="#how">How it works</a><a href="#about">About</a>
+        <button class="btn btn-small" data-open-modal="registerModal">Become a donor</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse"></span> EVERY DONATION MATTERS</span>
+          <h1>Be someone's <span>reason to smile.</span></h1>
+          <p class="hero-text">A simple way to connect blood donors with people searching for help. Find nearby volunteers or register to become a donor.</p>
+          <div class="hero-actions"><a class="btn" href="#find">Find a donor <span>→</span></a><button class="btn btn-outline" data-open-modal="registerModal">Register as donor</button></div>
+          <div class="trust-row"><div class="avatar-stack"><i>A</i><i>S</i><i>R</i><i>+</i></div><span>Every connection can make a difference.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Blood donation illustration">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="drop-card"><div class="drop-icon">♥</div><div class="drop-line"></div><div class="drop-line short"></div><span class="drop-caption">Give blood. Share hope.</span></div>
+          <div class="float-card float-top"><span class="mini-icon">✚</span><span><b>One act</b><small>Can help someone</small></span></div>
+          <div class="float-card float-bottom"><span class="green-dot"></span><span><b>Community powered</b><small>People helping people</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-wrap container" aria-label="Project highlights">
+      <div class="stat"><strong id="donorCount">0</strong><span>Registered donors</span></div>
+      <div class="stat"><strong>8</strong><span>Blood groups</span></div>
+      <div class="stat"><strong>24/7</strong><span>Search anytime</span></div>
+      <div class="stat"><strong>100%</strong><span>Community spirit</span></div>
+    </section>
+
+    <section class="section find-section" id="find">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">CONNECT WITH DONORS</span><h2>Find a blood donor</h2><p>Search the demo directory by blood group and location.</p></div>
+          <span class="section-symbol">⌕</span>
+        </div>
+        <form class="search-panel" id="searchForm">
+          <label class="field"><span>Blood group</span><select id="searchBlood"><option value="">All blood groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+          <label class="field"><span>City / area</span><input id="searchCity" type="search" placeholder="e.g. Kurnool"></label>
+          <label class="field"><span>Availability</span><select id="searchAvailability"><option value="">Any availability</option><option value="yes">Available</option><option value="no">Not available now</option></select></label>
+          <button class="btn search-btn" type="submit">Search donors <span>→</span></button>
+        </form>
+        <div class="results-top"><div><h3>Donor directory</h3><p id="resultSummary" aria-live="polite">Showing all demo donors</p></div><button class="text-btn" id="clearFilters">Clear filters ↗</button></div>
+        <div class="donor-grid" id="donorResults"></div>
+        <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No donors found</h3><p>Try a different blood group or location.</p><button class="btn btn-outline" id="resetSearch">Reset search</button></div>
+        <p class="demo-note">Demo notice: These are sample profiles for project demonstration. Confirm donor identity, eligibility and availability independently before taking action.</p>
+      </div>
+    </section>
+
+    <section class="section soft-section" id="how">
+      <div class="container">
+        <div class="center-heading"><span class="eyebrow">SIMPLE & QUICK</span><h2>How BloodLink works</h2><p>Three simple steps to make a meaningful connection.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Search donors</h3><p>Choose a blood group and enter a city or area to explore the demo directory.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon">♡</div><h3>Connect safely</h3><p>Review the profile and use the displayed demo contact details as an example.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon">✚</div><h3>Offer support</h3><p>Eligible volunteers can register and keep their availability information updated.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="about">
+      <div class="container cta-inner"><div><span class="eyebrow light">BECOME A LIFELINE</span><h2>Your willingness can<br>bring someone hope.</h2><p>Join the demo donor directory and encourage a culture of helping others.</p></div><button class="btn btn-white" data-open-modal="registerModal">Join as a donor <span>→</span></button></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">+</span><span>Blood<span class="brand-accent">Link</span></span></a><p>Made to encourage a helpful community. <span>© <span id="year"></span> BloodLink</span></p><a href="#home">Back to top ↑</a></div></footer>
+
+  <div class="modal-backdrop hidden" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <span class="eyebrow">JOIN THE COMMUNITY</span><h2 id="modalTitle">Become a donor</h2><p class="modal-intro">Add a sample profile to this browser's local demo directory.</p>
+      <form id="registerForm" class="register-form">
+        <label class="field"><span>Full name *</span><input id="donorName" required maxlength="50" placeholder="Your name"></label>
+        <div class="form-row">
+          <label class="field"><span>Blood group *</span><select id="donorBlood" required><option value="">Choose group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+          <label class="field"><span>City / area *</span><input id="donorCity" required maxlength="50" placeholder="Your city"></label>
+        </div>
+        <label class="field"><span>Phone number (optional)</span><input id="donorPhone" type="tel" inputmode="tel" maxlength="20" placeholder="Example: 9876543210"></label>
+        <label class="check-row"><input id="donorAvailable" type="checkbox" checked><span>I am currently available to be contacted.</span></label>
+        <label class="check-row"><input id="consent" type="checkbox" required><span>I understand this is a local demo and agree to display this sample profile in this browser.</span></label>
+        <button class="btn full-btn" type="submit">Add my profile <span>→</span></button>
+        <p class="form-message" id="formMessage" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
